@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapidflare · SQLite explorer</title>
+<link rel="stylesheet" href="/static/walkthrough.css">
+<script defer src="/static/database.js"></script>
+<link rel="stylesheet" href="/static/database.css"></head>
+<body>
+<header><nav>
+<a class="brand" href="/architecture"><svg viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M12 2h18L19 14h9L5 31l7-13H2z"/></svg>Rapidflare</a>
+<a href="/architecture">Architecture</a><a href="/ingestion">Ingestion</a><a href="/database" aria-current="page">Database</a><a href="/">Agent ↗</a>
+</nav></header><main>
+<div class="bar"><h1>catalog.db</h1><span class="badge">● &nbsp; Read only</span><button id="refresh">↻ &nbsp; Refresh</button></div>
+<div class="browser">
+<aside>
+<small>Tables</small>
+<button id="products">▦ &nbsp; products <span></span></button>
+<button id="specifications">▦ &nbsp; specifications <span></span></button>
+<small>Views</small>
+<button id="active_products">◈ &nbsp; active_products <span></span></button>
+<small>Relationship</small>
+<div class="rel"><b>products</b><br>id <em>PK</em><div>└─ 1 to many ↓</div><b>specifications</b><br>product_id <em>FK</em></div>
+</aside>
+<section>
+<div class="tools"><h2 id="name">products</h2><button id="clear" hidden></button><input type="search" placeholder="Search rows…" aria-label="Search rows" id="search"></div>
+<div id="grid"><table><thead></thead><tbody></tbody></table></div>
+<div class="foot"><span id="count" role="status">Reading database…</span><span id="hint"></span></div>
+</section>
+</div>
+<dialog><form method="dialog"><button>Close ×</button></form><h2>Row details</h2><dl></dl></dialog>
+</main></body></html>

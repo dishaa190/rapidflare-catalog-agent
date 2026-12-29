@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapidflare · Product assistant</title>
+<link rel="stylesheet" href="/static/chat.css">
+<script src="/static/processor.js" defer></script>
+<script src="/static/chat.js?v=3" defer></script>
+<script src="/static/history.js" defer></script>
+<script src="/static/upload.js" defer></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<button id="shade" aria-label="Close sidebar"></button>
+<aside>
+ <div class="brand"><svg viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M12 2h18L19 14h9L5 31l7-13H2z"/></svg>Rapidflare</div>
+ <button id="reset"><svg><use href="#plus"/></svg>New chat</button>
+ <h2>Chat history</h2>
+ <div id="history"></div>
+ <footer>
+  <a id="presenterLink" href="/?demo=1">Presenter Mode</a>
+  <button id="upload"><svg><use href="#up"/></svg>Upload documents</button>
+  <a href="/catalog/download"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download catalog</a>
+ </footer>
+</aside>
+<main>
+ <header>
+  <button id="menu" aria-label="Chat history"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <b>Product assistant</b>
+  <button id="add"><svg><use href="#up"/></svg>Upload PDF</button>
+ </header>
+ <div id="workspace">
+  <section id="intro">
+   <floating-processor aria-hidden="true"></floating-processor>
+   <h1>How can I <em>help you?</em></h1>
+   <p>Look up specs, compare products, and verify answers in the datasheets.</p>
+  </section>
+  <section id="thread" aria-live="polite" aria-label="Conversation"></section>
+  <form>
+   <textarea rows="2" maxlength="4000" aria-label="Your question" placeholder="Ask about a product or describe your requirements…" required></textarea>
+   <div class="actions">
+    <button type="button" id="attach" aria-label="Upload datasheets" title="Upload datasheets"><svg><use href="#plus"/></svg></button>
+    <small>Gemini</small>
+    <button id="send" aria-label="Send question"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+   </div>
+  </form>
+  <section id="ideas">
+   <div class="actions"><b>Try a question</b><button id="shuffle"><svg viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7m1-13v6h-6"/></svg>More ideas</button></div>
+   <div id="examples"></div>
+  </section>
+  <div id="notice" role="alert"></div>
+ </div>
+</main>
+<template id="loading"><floating-processor class="circuit" role="status" aria-label="Preparing a response"></floating-processor></template>
+<dialog aria-labelledby="title">
+ <button id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button>
+ <h3 id="title">Upload datasheets</h3>
+ <p>Download Excel for these PDFs only, or update the shared catalog.</p>
+ <button id="drop"><svg><use href="#up"/></svg>Drop PDFs here or browse files<small>One product per PDF · 5 MiB and 50 pages max</small></button>
+ <input type="file" hidden accept=".pdf,application/pdf" multiple>
+ <div id="files" aria-live="polite"></div>
+ <button id="exportFiles" disabled>Download Excel from selected PDFs</button>
+ <button id="submitFiles" disabled>Update shared catalog</button>
+</dialog>
+<dialog id="prompts" aria-labelledby="promptTitle">
+ <button id="closePrompts" aria-label="Close question list"><svg><use href="#close"/></svg></button>
+ <h3 id="promptTitle">Saved questions</h3>
+ <p>Click a question or type /1 through /5 in the chat box.</p>
+ <div id="promptList"></div>
+</dialog>
+</body>
+</html>

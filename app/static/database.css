@@ -1,0 +1,34 @@
+main{width:95%;max-width:1700px}
+h1{font-size:28px;margin:0}
+.bar{justify-content:start;margin-bottom:20px}
+.badge{color:#86e3d4;font-size:13px}
+#refresh,form button,#clear{background:#25273e;padding:7px 12px;border-radius:7px;color:white}
+#refresh,form button{margin-left:auto;float:right}
+.browser{display:grid;grid-template-columns:225px minmax(0,1fr);border:1px solid #40435a;border-radius:14px;overflow:hidden;background:#131526}
+aside{padding:14px 10px;background:#191b30;border-right:1px solid #40435a}
+aside small{display:block;margin:14px 12px 8px;color:#aab0cc}
+aside button{width:100%;padding:11px;text-align:left;border-radius:7px;color:#eef0ff}
+aside button span{float:right;font-variant-numeric:tabular-nums}
+aside button:hover,tbody tr:hover{background:#25283e}
+aside button[aria-pressed=true]{background:#42366c}
+.rel{font:14px/1.8 ui-monospace,monospace;padding:10px 12px;color:#b5bad5}
+.rel b{color:white}
+.rel div{margin:4px 0;color:#bcaaff}
+em{color:#86e3d4;font-style:normal;font-size:11px}
+.tools,.foot{display:flex;align-items:center;padding:12px 16px;gap:10px;flex-wrap:wrap}
+input{margin-left:auto;width:220px;font:inherit;font-size:14px;padding:9px 12px;border:1px solid #454866;border-radius:8px;background:#0e1020}
+#grid{height:calc(100dvh - 290px);min-height:315px;overflow:auto;border-block:1px solid #40435a}
+table{border-spacing:0;width:100%;text-align:left;white-space:nowrap;font:14px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums}
+td,th{border-right:1px solid #36394e;border-bottom:1px solid #36394e;padding:9px 12px;max-width:290px;text-overflow:ellipsis;overflow:hidden}
+th{position:sticky;top:0;background:#262a40;z-index:1}
+th button{font:13px ui-monospace,monospace;color:#d6d9f2;padding:0}
+td button{padding:0;color:#bbaaff;font-weight:600}
+td:first-child{color:#86e3d4}
+tbody tr{cursor:pointer}
+.null{color:#9499b5;font:12px monospace}
+.foot{justify-content:space-between;font-size:13px}
+dialog{background:#191b30;color:white;border:1px solid #505570;border-radius:14px;width:min(620px,95%);padding:24px}
+dialog::backdrop{background:#040512a8}
+dl{display:grid;grid-template-columns:130px 1fr;gap:10px;overflow-wrap:anywhere}
+dt{color:#bcaaff}dd{margin:0}
+@media(max-width:800px){.browser{display:block}aside{display:flex;flex-wrap:wrap}aside small,.rel{display:none}aside button{width:auto}aside button span{margin-left:8px}}

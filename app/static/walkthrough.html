@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapidflare · Engineering walkthrough</title>
+<link rel="stylesheet" href="/static/walkthrough.css">
+<script defer src="/static/walkthrough.js"></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="/architecture"><svg viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M12 2h18L19 14h9L5 31l7-13H2z"/></svg>Rapidflare</a>
+<a href="/architecture">Architecture</a><a href="/ingestion">Ingestion</a><a href="/database">Database</a><a href="/">Agent ↗</a>
+</nav></header>
+<main>
+<section id="architecture" hidden>
+<small>Engineering walkthrough</small>
+<h1>From datasheets to answers</h1>
+<div class="bar"><h2>01 &nbsp; Catalog ingestion</h2><span>Deterministic · No LLM calls</span></div>
+<div id="pipeline" class="flow"></div>
+<div class="bar"><h2>02 &nbsp; Customer question</h2><span>Gemini · On-demand retrieval</span></div>
+<div id="agentFlow" class="flow"></div>
+<article id="detail" aria-live="polite"></article>
+<footer><button id="prev" aria-label="Previous step">←</button><span id="step"></span><button id="next" aria-label="Next step">→</button><a class="cta" href="/ingestion">Open ingestion →</a></footer>
+</section>
+<section id="ingestion" hidden>
+<small>Catalog ingestion</small>
+<h1>Build an Excel catalog</h1>
+<p>Validate PDFs, extract specifications and generate a workbook. The live agent database stays unchanged.</p>
+<div class="panels">
+<article id="inputPanel">
+<div class="bar"><h2>Source PDFs</h2><button id="sample">Load demo set</button></div>
+<input hidden multiple type="file" id="files" accept=".pdf">
+<button id="drop"><b>＋ &nbsp; Choose PDFs</b><span>or drop them here · 5 MiB per file</span></button>
+<div id="list"></div>
+<button class="cta" id="run" disabled>Run ingestion →</button>
+</article>
+<article>
+<div class="bar"><h2>Workbook preview</h2><span id="status" role="status">Ready</span></div>
+<div id="output">
+<div class="empty">Run ingestion to see products, categories and specification counts.</div>
+</div>
+<a id="download" class="cta" download="catalog.xlsx" hidden>Download catalog.xlsx ↓</a>
+</article>
+</div>
+</section>
+</main>
+</body></html>

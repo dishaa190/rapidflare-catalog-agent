@@ -1,0 +1,57 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;--line:#343650;--muted:#b1b6ce;--accent:#baa7ff}
+body{margin:0;background:radial-gradient(ellipse at 35% 0,#191933,transparent 65%),#0d0e1d;color:#f6f6ff;min-height:100vh;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+nav,main{width:min(92%,1240px);margin:auto}
+header{border-bottom:1px solid var(--line);background:#101120}
+nav,footer,.bar,.row,.brand{display:flex;align-items:center;gap:16px}
+nav{min-height:64px;gap:26px}
+.brand{font-weight:720;letter-spacing:-.7px;font-size:21px;margin-right:auto;gap:6px;color:white}
+svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
+a,button{font:inherit;font-size:14px;text-decoration:none;border:none;background:none;color:var(--muted);cursor:pointer}
+a:hover,a[aria-current],button:hover{color:white}
+button:disabled{opacity:.48;cursor:default}
+main{padding:clamp(18px,3vh,42px) 0 24px}
+small,h3{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(30px,3.25vw,48px);letter-spacing:-.045em;font-weight:640;margin:4px 0 10px}
+h2{font-size:18px;letter-spacing:-.35px}
+.bar,.row{justify-content:space-between}
+span,p,.empty{color:var(--muted)}
+.bar span,.flow span,footer span{font-size:14px}
+#architecture .bar{margin:clamp(13px,2.5vh,32px) 0 10px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:3vw}
+.flow button,article{border:1px solid var(--line);background:#181a2d;border-radius:15px}
+.flow button{position:relative;text-align:left;padding:clamp(12px,2vh,23px) 14px;color:white}
+.flow button:hover{border-color:#9385c8}
+.flow button[aria-pressed=true]{background:#2b244b;border-color:#b09aff;box-shadow:0 0 26px #8b5cf624}
+.flow button:not(:last-child):after{content:"→";position:absolute;width:3vw;left:100%;top:50%;transform:translateY(-50%);color:#aaa1d6;font-size:24px;text-align:center}
+.flow b{display:block;font-size:clamp(15px,1.35vw,19px);margin:6px 0 2px;letter-spacing:-.35px}
+#agentFlow svg{color:#7cddd3}
+article{padding:22px}
+#detail{margin:24px 0 14px;display:grid;grid-template-columns:20% 1fr;align-items:center;min-height:104px;background:#161729}
+#detail h2{color:var(--accent)}
+footer button,#sample{background:#24273e;border:1px solid #414560;padding:7px 13px;border-radius:8px;color:white}
+.cta{display:block;padding:12px 20px;background:#7151d8;border:1px solid #a38bef;color:white;border-radius:10px;text-align:center;font-weight:600;font-size:15px}
+.cta:hover{background:#815feb}
+footer .cta{margin-left:auto}
+.panels{margin-top:28px;display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
+.panels article{display:flex;flex-direction:column;gap:18px;min-width:0}
+.panels .bar{min-height:38px}
+#drop,.empty{border:1px dashed #645596;background:#211f39;padding:22px 8px;border-radius:12px;font-size:16px;color:var(--accent)}
+#drop span{display:block;font-size:13px;margin-top:4px}
+#list,#output{height:clamp(180px,31vh,390px);overflow:auto;overflow-wrap:anywhere}
+#output{flex:1 1 0;min-height:240px}
+.row{padding:9px 4px;border-bottom:1px solid var(--line);font-size:14px}
+#output .row span:last-child{color:white;font-variant-numeric:tabular-nums}
+#output .row:first-child{position:sticky;top:0;background:#181a2d;font-size:19px;font-weight:600}
+#output .row:first-child span,#status{color:#86e3d4}
+.empty{height:100%;display:grid;place-items:center;text-align:center;padding:14%;color:var(--muted);background:transparent;border-color:var(--line)}
+#status.busy:before{content:"";display:inline-block;width:10px;height:10px;border:2px solid;border-right-color:transparent;border-radius:50%;margin-right:8px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:850px){
+nav{gap:12px;flex-wrap:wrap;padding:12px 0}.brand{width:100%}
+.flow,.panels,#detail{grid-template-columns:1fr;gap:12px}
+.flow button{display:flex;align-items:center;gap:10px}.flow button:not(:last-child):after{display:none}
+.flow span{margin-left:auto}.bar span{text-align:right}footer{gap:6px}.cta{padding:10px}
+}
